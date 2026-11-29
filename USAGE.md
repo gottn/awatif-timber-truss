@@ -2,15 +2,15 @@
 
 EN 1995-1-1 design of a timber roof truss in Awatif: every member, the gusset joints you specify, the bearings, and the deflection. It ends in a calculation report for an engineer to check and sign. What it checks and leaves out is in `package.json` under `awatif.covers` and `awatif.refuses`; say both to the engineer before you start.
 
-## Install
+## Add it
 
-In the project root, beside `models/`:
+In the project root, beside `models/`, with the Awatif plugin's add-tool script (the `awatif-tools` skill):
 
 ```bash
-npm install --save-exact --ignore-scripts --legacy-peer-deps @awatif/timber-truss@<version>
+node <awatif-tools skill>/scripts/add-tool.mjs @awatif/timber-truss@<version>
 ```
 
-The Awatif plugin supplies `@awatif/components`. `--legacy-peer-deps` stops npm from installing a second copy.
+It copies this tool's files from the registry-approved commit into `tools/timber-truss/`, checks each file's SHA-256, writes `tools/timber-truss/tool.lock.json` and links the tool. The tool runs from its TypeScript source through the plugin, which supplies `@awatif/components`.
 
 ## Ask, never guess
 
@@ -29,7 +29,7 @@ A sketch rarely gives all of these. List what it shows, then ask for the rest.
 Write `models/<name>/model.ts`. For a Fink (W) truss:
 
 ```ts
-import lock from "../../package-lock.json";
+import lock from "../../tools/timber-truss/tool.lock.json";
 import { designAndReport, finkTruss, toolMeta, type CreateEngine, type TrussModel } from "@awatif/timber-truss";
 
 export const model = finkTruss({

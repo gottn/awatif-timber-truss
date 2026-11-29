@@ -32,7 +32,7 @@ const core = JSON.parse(readFileSync(join(root, "node_modules/awatif/components/
 const commit = pkg.devDependencies.awatif.split("#")[1]?.slice(0, 8);
 const { design, html } = await tool.designAndReport(model, engineModule.createEngine, {
   project: example.project ?? { title: "Timber roof truss", revision: "A" },
-  tool: { name: pkg.name, version: pkg.version }, // unpublished: no integrity
+  tool: tool.toolMeta(), // run from the repo: no repo or commit, so the report flags it
   core: `@awatif/components ${core.version} (madil4/awatif ${commit})`,
   generated: new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC",
   assumptions: example.assumptions,

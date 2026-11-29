@@ -15,7 +15,7 @@ import { style } from "./style";
 
 export type ReportMeta = {
   project: { title: string; number?: string; client?: string; location?: string; revision?: string };
-  tool: { name: string; version: string; integrity?: string }; // integrity from the app's package-lock; none for an unpublished build
+  tool: { name: string; version: string; repo?: string; commit?: string }; // repo and commit from add-tool's tool.lock.json; none when not from the registry
   core: string; // e.g. "@awatif/components 3.4.0 (madil4/awatif 0ed0aa35)"
   inputHash: string; // inputHash(model)
   generated: string; // ISO 8601, given so the same inputs give the same report
@@ -199,7 +199,9 @@ ${design.sls.map(checkBlock).join("")}`);
   const trace = sheet(12, "Traceability and sign-off", `
 ${table(["Item", "Value"], [
     ["Tool", esc(toolLine)],
-    ["Tool integrity", meta.tool.integrity ? `<span class="mono">${esc(meta.tool.integrity)}</span>` : `<span class="status note">! Unpublished build:</span> no npm integrity, so this report cannot be traced to a released version.`],
+    ["Tool source", meta.tool.repo && meta.tool.commit
+      ? `github.com/${esc(meta.tool.repo)} at commit <span class="mono">${esc(meta.tool.commit)}</span>, every file checked against the registry's SHA-256 when it was added`
+      : `<span class="status note">! Not from the registry:</span> no repo or commit, so this report cannot be traced to an approved version.`],
     ["Analysis", esc(meta.core)],
     ["Design input, SHA-256", `<span class="mono">${esc(meta.inputHash)}</span>`],
     ["App", esc(meta.url ?? "not given")],
@@ -236,7 +238,7 @@ function approvalItems(design: TrussDesign, model: TrussModel, meta: ReportMeta)
     `The deflection limits L/${t.basis.deflection.inst} and L/${t.basis.deflection.netFin}, chosen from the ranges of Table 7.2.`,
     "The engineering choices in the checks: nef of bolts interpolated to n at 90° (8.5.1.1(4)); splitting from the members' shears either side (8.1.4); lateral torsional buckling by eq. (6.32); kdef of a steel-to-timber joint taken as the timber's.",
     ...(meta.assumptions?.length ? [`The ${meta.assumptions.length} project assumptions at the top of this sheet.`] : []),
-    ...(meta.tool.integrity ? [] : ["The tool is an unpublished build; release it and regenerate the report before it is relied on."]),
+    ...(meta.tool.commit ? [] : ["The tool was not added from the registry; add an approved version with add-tool and regenerate the report before it is relied on."]),
     ...(design.utilization > 1 ? [`The failing items on sheet 2, ${design.governing} first, are redesigned and the report is regenerated.`] : []),
   ];
 }

@@ -4,7 +4,7 @@ import { beforeAll, describe, expect, test } from "vitest";
 import { createEngine } from "awatif/plugin/skills/awatif-model/scripts/engine";
 import model, { assumptions, project } from "../examples/lnu-truss/model";
 import pkg from "../package.json";
-import { COVERS, REFUSES, canonical, designTruss, inputHash, renderReport, type Analysis, type Check, type ReportMeta, type TrussDesign } from "../src";
+import { COVERS, REFUSES, canonical, designTruss, inputHash, renderReport, toolMeta, type Analysis, type Check, type ReportMeta, type TrussDesign } from "../src";
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 let design: TrussDesign;
@@ -61,12 +61,24 @@ describe("the report", () => {
     expect(html).toContain("Items for the engineer's approval");
   });
 
-  test("traceability: the tool, an unpublished build, the input hash, the sign-off rows", () => {
+  test("traceability: the tool, not from the registry, the input hash, the sign-off rows", () => {
     expect(html).toContain(`${pkg.name} ${pkg.version}`);
-    expect(html).toContain("Unpublished build");
+    expect(html).toContain("Not from the registry");
+    expect(html).toContain("The tool was not added from the registry");
     expect(html).toContain(meta.inputHash);
     expect(html).toContain(`Input ${meta.inputHash.slice(0, 12)}`); // on every printed page
     for (const role of ["Prepared by", "Checked by", "Approved by"]) expect(html).toContain(`<td>${role}</td>`);
+  });
+
+  test("traceability from add-tool's lock: repo and commit, no flag", () => {
+    const commit = "0123456789abcdef0123456789abcdef01234567";
+    const tool = toolMeta({ name: pkg.name, version: "1.0.0", repo: "gottn/awatif-timber-truss", commit });
+    const traced = renderReport(design, model, { ...meta, tool });
+    expect(traced).toContain(`${pkg.name} 1.0.0`);
+    expect(traced).toContain(`github.com/gottn/awatif-timber-truss at commit <span class="mono">${commit}</span>`);
+    expect(traced).not.toContain("Not from the registry");
+    expect(traced).not.toContain("The tool was not added from the registry");
+    expect(toolMeta()).toEqual({ name: pkg.name, version: pkg.version });
   });
 
   test("text from the model is escaped", () => {

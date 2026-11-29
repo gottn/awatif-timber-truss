@@ -66,8 +66,9 @@ export const assumptions = [
 ];
 
 // The report, for the live app's Report button and `analyze.mjs --report`. In a
-// project, pass its package-lock.json to toolMeta so the report names the exact
-// installed version: toolMeta(lock), with `import lock from "../../package-lock.json"`.
+// project, pass the tool.lock.json that add-tool wrote, so the report names the
+// tool's repo and commit: toolMeta(lock), with
+// `import lock from "../../tools/timber-truss/tool.lock.json"`.
 export const report = async (current: TrussModel, host: { createEngine: CreateEngine; core: string }) =>
   (await designAndReport({ ...model, ...current, truss: model.truss }, host.createEngine, {
     project, assumptions, tool: toolMeta(), core: host.core, generated: new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC",

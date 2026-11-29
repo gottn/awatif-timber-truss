@@ -1,6 +1,7 @@
 // A truss through core's engine to its report, for a model's `report` export:
 // the live app's Report button and `analyze.mjs --report` call that export with
 // the plugin's createEngine and the awatif version it runs.
+import pkg from "../../package.json";
 import { designTruss } from "../truss/design";
 import type { Analysis, TrussModel } from "../truss/model";
 import { inputHash } from "./hash";
@@ -41,10 +42,10 @@ export async function designAndReport(input: TrussModel, createEngine: CreateEng
   return { design, html: renderReport(design, model, { ...meta, inputHash: await inputHash(model) }) };
 }
 
-// The tool's name, version and npm integrity from the project's package-lock.json;
-// without an entry (an unpublished build) the report says so
-type Lock = { packages?: Record<string, { version?: string; integrity?: string }> };
-export function toolMeta(lock?: Lock): ReportMeta["tool"] {
-  const entry = lock?.packages?.["node_modules/@awatif/timber-truss"];
-  return { name: "@awatif/timber-truss", version: entry?.version ?? "unpublished build", integrity: entry?.integrity };
+// The tool as the report names it: name, version, repo and commit from the
+// tool.lock.json that the plugin's add-tool writes beside the files it copies in.
+// Without one (run from the tool's own repo) the report flags it as unregistered.
+export type ToolLock = { name: string; version: string; repo: string; commit: string };
+export function toolMeta(lock?: ToolLock): ReportMeta["tool"] {
+  return lock ? { name: lock.name, version: lock.version, repo: lock.repo, commit: lock.commit } : { name: pkg.name, version: pkg.version };
 }
