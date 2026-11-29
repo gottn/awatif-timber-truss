@@ -52,4 +52,17 @@ const heel: JointSpec = {
 };
 
 model.truss.joints.push(splice, heel);
+
+export const project = { title: "Worked example: 9.6 m Fink roof truss", number: "EX-01", revision: "A" };
+
+// What this example assumes beyond the project; the report lists each for approval
+export const assumptions = [
+  "Roof battens at 600 mm restrain the top chord out of its plane.",
+  "Each heel bears on 100 mm, with no overhang beyond the bearing.",
+  "The plywood's mean density is 560 kg/m³; the project gives only its characteristic density.",
+  "The nails' head diameter is 2d = 5.3 mm.",
+  "The steel gusset's bolt groups sit where the project's printed eccentricity, 153.54 mm, places them.",
+  "Snow is a medium-term action with the Nordic ψ values of EN 1990 Table A1.1.",
+];
+
 export default model;

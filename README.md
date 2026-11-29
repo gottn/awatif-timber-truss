@@ -8,4 +8,5 @@ Status: in development, not on npm. It needs `@awatif/components` 3.5.0, the fir
 npm install
 npm test          # golden tests against a worked example
 npm run typecheck # our files only: core ships TypeScript that does not type-check yet
+node scripts/report.mjs examples/lnu-truss/model.ts out/report.html  # design a model and write its report
 ```

@@ -106,7 +106,7 @@ export async function serviceability(model: TrussModel, analyze: Analyze): Promi
   const unspecified = model.points.length - t.joints.length;
   const notes = [
     `Joint slip comes only from the ${t.joints.length} specified joint${t.joints.length === 1 ? "" : "s"}; the other ${unspecified} points are taken as rigid, so the deflection is underestimated by their slip.`,
-    "The gusset plates are taken as rigid, and each fastener group's slip modulus as equal in every direction.",
+    "The gusset plates are rigid, and a fastener group's slip modulus is the same in every direction.",
   ];
   return { checks: [...worst.values()], notes };
 }

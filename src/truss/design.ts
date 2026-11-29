@@ -14,8 +14,18 @@ import { serviceability } from "./sls";
 
 export type MemberResult = { name: string; lines: number[]; checks: Check[]; utilization: number; governing: string };
 export type JointResult = { name: string; point: number; combination: string; design: JointDesign; checks: Check[]; utilization: number };
+// The analysis behind one ULS combination, for the report: force extremes per
+// member, the support reactions and the load they carry
+export type AnalysisSummary = {
+  combination: string;
+  members: { name: string; N: [number, number]; V: number; M: [number, number] }[]; // kN, kNm; tension and sagging positive
+  reactions: { point: number; Fx: number; Fz: number }[];
+  applied: number; // kN, the total downward load
+};
+
 export type TrussDesign = {
   combinations: (Combination & { kmod: number })[];
+  analysis: AnalysisSummary[];
   members: MemberResult[];
   joints: JointResult[];
   bearings: Check[];
@@ -39,11 +49,13 @@ export async function designTruss(model: TrussModel, analyze: Analyze): Promise<
   const joints = new Map(t.joints.map((j) => [j.name, { checks: new Map<string, Check>(), best: undefined as JointResult | undefined }]));
   const bearings = new Map<string, Check>();
   const notes = new Set<string>();
+  const analysis: AnalysisSummary[] = [];
   const endMoments = new Map<string, number>(); // "joint|line" → the largest end moment, kNm
 
   for (const c of uls) {
     const a = await analyze(c.name);
     const kmod = kmodSolid(t.serviceClass, c.duration);
+    analysis.push(summarize(model, a, c));
     for (const m of t.members)
       for (const line of m.lines) {
         const member = memberOf({ ...paramsOf(model, line), loadDuration: c.duration, basis: t.basis }, lineLength(model, line));
@@ -95,6 +107,7 @@ export async function designTruss(model: TrussModel, analyze: Analyze): Promise<
   const [governing, utilization] = all.reduce((a, x) => (x[1] > a[1] ? x : a), ["", 0]);
   return {
     combinations: t.combinations.map((c) => ({ ...c, kmod: kmodSolid(t.serviceClass, c.duration) })),
+    analysis,
     members: memberResults,
     joints: jointResults,
     bearings: [...bearings.values()],
@@ -103,4 +116,25 @@ export async function designTruss(model: TrussModel, analyze: Analyze): Promise<
     governing,
     notes: [...notes],
   };
+}
+
+function summarize(model: TrussModel, a: Awaited<ReturnType<Analyze>>, c: Combination): AnalysisSummary {
+  const members = model.truss.members.map((m) => {
+    const stations = m.lines.flatMap((line) => stationsOf(lineForces(a, line), lineLength(model, line)));
+    const N = stations.map((s) => s.N);
+    const M = stations.map((s) => -s.My); // core's sagging is negative
+    return { name: m.name, N: [Math.min(...N), Math.max(...N)] as [number, number], V: Math.max(...stations.map((s) => Math.abs(s.Vz))), M: [Math.min(...M), Math.max(...M)] as [number, number] };
+  });
+  const points = [...new Set(model.supports.flatMap((s) => s.geometry))];
+  const reactions = points.map((point) => {
+    const r = a.reactions[nodeOf(a, point)];
+    return { point, Fx: r[0], Fz: r[2] };
+  });
+  const applied = model.loads.reduce((sum, l) => {
+    const factor = (l.loadCase && c.factors[l.loadCase]) || 0;
+    const p = l.params as { w?: number; Fz?: number };
+    if (l.templateId === "distributed-load") return sum - factor * (p.w ?? 0) * l.geometry.reduce((s, line) => s + lineLength(model, line), 0);
+    return sum - factor * (p.Fz ?? 0);
+  }, 0);
+  return { combination: c.name, members, reactions, applied };
 }

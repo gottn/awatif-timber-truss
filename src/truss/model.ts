@@ -43,6 +43,8 @@ export type BearingSpec = {
 export type MemberSpec = { name: string; lines: number[] };
 
 export type Truss = {
+  description: string; // one line, e.g. "Fink truss, 9.6 m span, 18° pitch, at 1.2 m centres"
+  inputs?: { pitch: number; spacing: number; loads: { roof: number; ceiling: number; snow?: { load: number } } }; // what the generator was given
   span: number; // m
   serviceClass: ServiceClass;
   basis: Basis;

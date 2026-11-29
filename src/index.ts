@@ -16,3 +16,7 @@ export type { TrussModel, Truss, JointSpec, GroupSpec, BearingSpec, Analysis, An
 export { combinations, recommendedActions, PSI, type Actions, type Combination, type LoadCase, type Variable } from "./combinations";
 export { kdefSolid, kdefPlywood } from "./factors";
 export { slip, clearance, slipModulus, kdefJoint } from "./truss/sls";
+export { COVERS, REFUSES } from "./scope";
+export type { AnalysisSummary } from "./truss/design";
+export { renderReport, checkBlock, type ReportMeta } from "./report/report";
+export { inputHash, canonical } from "./report/hash";

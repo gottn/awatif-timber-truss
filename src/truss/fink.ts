@@ -114,6 +114,8 @@ export function finkTruss(o: FinkOptions): TrussModel {
     }),
     plugins: [timberTruss],
     truss: {
+      description: `Fink truss, ${L} m span, ${o.pitch}° pitch, at ${o.spacing} m centres`,
+      inputs: { pitch: o.pitch, spacing: o.spacing, loads: o.loads },
       span: L, serviceClass: o.serviceClass, basis: o.basis ?? recommended, actions,
       cases, combinations: combos, members, joints: [], bearings, deflection,
     },
