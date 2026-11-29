@@ -6,44 +6,759 @@
     "corrected": "the printed value is wrong; the reason says why, and printedWith reproduces the printed value from the report's own mistake"
   },
   "materials": {
-    "C18": { "base": "C18", "ft0k": 11, "fc0k": 18, "E005": 6000, "source": "report p17 (DTS Vol 2, EN 338:2009 values)" },
-    "C24": { "base": "C24", "ft0k": 14, "fc0k": 21, "fmk": 24, "E005": 7400, "source": "report p19 (DTS Vol 2, EN 338:2009 values)" }
+    "C18": {
+      "base": "C18",
+      "ft0k": 11,
+      "fc0k": 18,
+      "E005": 6000,
+      "source": "report p17 (DTS Vol 2, EN 338:2009 values)"
+    },
+    "C24": {
+      "base": "C24",
+      "ft0k": 14,
+      "fc0k": 21,
+      "fmk": 24,
+      "E005": 7400,
+      "source": "report p19 (DTS Vol 2, EN 338:2009 values)"
+    }
   },
   "members": [
     {
-      "member": "3-7", "page": 17, "check": "6.1", "section": [50, 50], "material": "C18", "kmod": 0.8,
-      "forces": { "N": 8.17742 }, "printed": 0.388, "expected": 0.3879, "status": "reference"
+      "member": "3-7",
+      "page": 17,
+      "check": "6.1",
+      "section": [
+        50,
+        50
+      ],
+      "material": "C18",
+      "kmod": 0.8,
+      "forces": {
+        "N": 8.17742
+      },
+      "printed": 0.388,
+      "expected": 0.3879,
+      "status": "reference"
     },
     {
-      "member": "2-7", "page": 19, "check": "6.23", "section": [50, 50], "material": "C18", "kmod": 0.8,
-      "forces": { "N": -6.3937 }, "lef": 1.1163, "printed": 0.268, "expected": 0.5085, "status": "corrected",
+      "member": "2-7",
+      "page": 19,
+      "check": "6.23",
+      "section": [
+        50,
+        50
+      ],
+      "material": "C18",
+      "kmod": 0.8,
+      "forces": {
+        "N": -6.3937
+      },
+      "lef": 1.1163,
+      "printed": 0.268,
+      "expected": 0.5085,
+      "status": "corrected",
       "reason": "The report's I = 1.760e6 mm⁴ belongs to a 50 × 75 section. A 50 × 50 web has I = 5.208e5 mm⁴, i = 14.43 mm, λ = 77.3, λrel = 1.348, kc = 0.454.",
-      "printedWith": { "i": 26.533 }
+      "printedWith": {
+        "i": 26.533
+      }
     },
     {
-      "member": "1-7", "page": 20, "check": "6.17", "section": [50, 150], "material": "C24", "kmod": 0.6,
-      "forces": { "N": 28.154, "My": 0.324 }, "printed": 0.737, "expected": 0.737, "status": "reference",
+      "member": "1-7",
+      "page": 20,
+      "check": "6.17",
+      "section": [
+        50,
+        150
+      ],
+      "material": "C24",
+      "kmod": 0.6,
+      "forces": {
+        "N": 28.154,
+        "My": 0.324
+      },
+      "printed": 0.737,
+      "expected": 0.737,
+      "status": "reference",
       "note": "Printed as eq. (6.1); the combined check is eq. (6.17)."
     },
     {
-      "member": "1-2 along the member", "page": 22, "check": "6.23", "section": [50, 150], "material": "C24", "kmod": 0.8,
-      "forces": { "N": -29.44, "My": 0.928 }, "lef": 2.0188, "printed": 0.701, "expected": 0.7008, "status": "reference"
+      "member": "1-2 along the member",
+      "page": 22,
+      "check": "6.23",
+      "section": [
+        50,
+        150
+      ],
+      "material": "C24",
+      "kmod": 0.8,
+      "forces": {
+        "N": -29.44,
+        "My": 0.928
+      },
+      "lef": 2.0188,
+      "printed": 0.701,
+      "expected": 0.7008,
+      "status": "reference"
     },
     {
-      "member": "1-2 at node 2", "page": 22, "check": "6.23", "section": [50, 150], "material": "C24", "kmod": 0.8,
-      "forces": { "N": -29.44, "My": 1.228 }, "lef": 1.5141, "printed": 0.665, "expected": 0.7735, "status": "corrected",
+      "member": "1-2 at node 2",
+      "page": 22,
+      "check": "6.23",
+      "section": [
+        50,
+        150
+      ],
+      "material": "C24",
+      "kmod": 0.8,
+      "forces": {
+        "N": -29.44,
+        "My": 1.228
+      },
+      "lef": 1.5141,
+      "printed": 0.665,
+      "expected": 0.7735,
+      "status": "corrected",
       "reason": "At the support the report uses the span stress σm,d = 4.949 N/mm²; the support moment 1.228 kNm gives 6.549 N/mm².",
-      "printedWith": { "My": 0.928 }
+      "printedWith": {
+        "My": 0.928
+      }
     },
     {
-      "member": "2-3 along the member", "page": 24, "check": "6.23", "section": [50, 150], "material": "C24", "kmod": 0.8,
-      "forces": { "N": -24.946, "My": 0.928 }, "lef": 2.0188, "printed": 0.645, "expected": 0.645, "status": "reference"
+      "member": "2-3 along the member",
+      "page": 24,
+      "check": "6.23",
+      "section": [
+        50,
+        150
+      ],
+      "material": "C24",
+      "kmod": 0.8,
+      "forces": {
+        "N": -24.946,
+        "My": 0.928
+      },
+      "lef": 2.0188,
+      "printed": 0.645,
+      "expected": 0.645,
+      "status": "reference"
     },
     {
-      "member": "2-3 at node 2", "page": 24, "check": "6.23", "section": [50, 150], "material": "C24", "kmod": 0.8,
-      "forces": { "N": -24.946, "My": 1.228 }, "lef": 1.5141, "printed": 0.615, "expected": 0.7231, "status": "corrected",
+      "member": "2-3 at node 2",
+      "page": 24,
+      "check": "6.23",
+      "section": [
+        50,
+        150
+      ],
+      "material": "C24",
+      "kmod": 0.8,
+      "forces": {
+        "N": -24.946,
+        "My": 1.228
+      },
+      "lef": 1.5141,
+      "printed": 0.615,
+      "expected": 0.7231,
+      "status": "corrected",
       "reason": "As for 1-2: the support moment 1.228 kNm, not the span moment, acts at node 2.",
-      "printedWith": { "My": 0.928 }
+      "printedWith": {
+        "My": 0.928
+      }
     }
-  ]
+  ],
+  "joints": {
+    "nailed splice": {
+      "page": "25-29",
+      "member": "bottom chord 7-6, at the contraflexure point 0.648 m from node 7",
+      "input": {
+        "kind": "nailed-plywood",
+        "kmod": 0.6,
+        "trussLength": 9.6,
+        "plywood": {
+          "name": "plywood F30, 12 mm",
+          "t": 12,
+          "rhok": 493.8,
+          "ft0k": 12,
+          "fc0k": 12,
+          "height": 150,
+          "source": "report p25; F30 per Swedish Wood Vol. 2 Table 3.11"
+        },
+        "nail": {
+          "d": 2.65,
+          "length": 40,
+          "fu": 650,
+          "head": 5.3
+        },
+        "member": {
+          "b": 50,
+          "h": 150,
+          "material": "C24"
+        },
+        "groups": [
+          {
+            "name": "left chord",
+            "origin": [
+              0,
+              0
+            ],
+            "angle": 180,
+            "fasteners": [
+              [
+                30,
+                -50
+              ],
+              [
+                30,
+                -25
+              ],
+              [
+                30,
+                0
+              ],
+              [
+                30,
+                25
+              ],
+              [
+                30,
+                50
+              ],
+              [
+                68,
+                -50
+              ],
+              [
+                68,
+                -25
+              ],
+              [
+                68,
+                0
+              ],
+              [
+                68,
+                25
+              ],
+              [
+                68,
+                50
+              ],
+              [
+                106,
+                -50
+              ],
+              [
+                106,
+                -25
+              ],
+              [
+                106,
+                0
+              ],
+              [
+                106,
+                25
+              ],
+              [
+                106,
+                50
+              ],
+              [
+                144,
+                -50
+              ],
+              [
+                144,
+                -25
+              ],
+              [
+                144,
+                0
+              ],
+              [
+                144,
+                25
+              ],
+              [
+                144,
+                50
+              ],
+              [
+                182,
+                -50
+              ],
+              [
+                182,
+                -25
+              ],
+              [
+                182,
+                0
+              ],
+              [
+                182,
+                25
+              ],
+              [
+                182,
+                50
+              ],
+              [
+                220,
+                -50
+              ],
+              [
+                220,
+                -25
+              ],
+              [
+                220,
+                0
+              ],
+              [
+                220,
+                25
+              ],
+              [
+                220,
+                50
+              ]
+            ],
+            "plateEdge": 25
+          },
+          {
+            "name": "right chord",
+            "origin": [
+              0,
+              0
+            ],
+            "angle": 0,
+            "fasteners": [
+              [
+                30,
+                -50
+              ],
+              [
+                30,
+                -25
+              ],
+              [
+                30,
+                0
+              ],
+              [
+                30,
+                25
+              ],
+              [
+                30,
+                50
+              ],
+              [
+                68,
+                -50
+              ],
+              [
+                68,
+                -25
+              ],
+              [
+                68,
+                0
+              ],
+              [
+                68,
+                25
+              ],
+              [
+                68,
+                50
+              ],
+              [
+                106,
+                -50
+              ],
+              [
+                106,
+                -25
+              ],
+              [
+                106,
+                0
+              ],
+              [
+                106,
+                25
+              ],
+              [
+                106,
+                50
+              ],
+              [
+                144,
+                -50
+              ],
+              [
+                144,
+                -25
+              ],
+              [
+                144,
+                0
+              ],
+              [
+                144,
+                25
+              ],
+              [
+                144,
+                50
+              ],
+              [
+                182,
+                -50
+              ],
+              [
+                182,
+                -25
+              ],
+              [
+                182,
+                0
+              ],
+              [
+                182,
+                25
+              ],
+              [
+                182,
+                50
+              ],
+              [
+                220,
+                -50
+              ],
+              [
+                220,
+                -25
+              ],
+              [
+                220,
+                0
+              ],
+              [
+                220,
+                25
+              ],
+              [
+                220,
+                50
+              ]
+            ],
+            "plateEdge": 25,
+            "force": [
+              17.719,
+              0
+            ]
+          }
+        ]
+      },
+      "assumed": "The nail head diameter (5.3 mm = 2d) is not in the report; withdrawal governs Fax,Rk for any head of at least d, so it does not change a result.",
+      "values": [
+        {
+          "name": "fh,1,k plywood",
+          "printed": 40.548,
+          "expected": 40.548,
+          "status": "reference"
+        },
+        {
+          "name": "fh,2,k timber",
+          "printed": 21.4244,
+          "expected": 21.4244,
+          "status": "reference"
+        },
+        {
+          "name": "My,Rk",
+          "printed": 2457.389,
+          "expected": 2457.389,
+          "status": "reference"
+        },
+        {
+          "name": "mode (a)",
+          "printed": 1289,
+          "expected": 1289.4,
+          "status": "reference"
+        },
+        {
+          "name": "mode (b)",
+          "printed": 1590,
+          "expected": 1589.7,
+          "status": "reference"
+        },
+        {
+          "name": "mode (f) with the report's Fax,Rk",
+          "printed": 781.684,
+          "expected": 781.684,
+          "status": "reference"
+        },
+        {
+          "name": "Fax,Rk",
+          "printed": 347.102,
+          "expected": 116.62,
+          "status": "corrected",
+          "reason": "8.3.2(7) reduces fax,k by (tpen/(4d) − 2) = 0.642, where the report used tpen/(4d − 1) = 2.917; and smooth nails take eq. (8.23), min(fax,k d tpen; fhead,k dh²), where the report used eq. (8.24) for other nails."
+        },
+        {
+          "name": "mode (c)",
+          "printed": 1251,
+          "expected": 649.5,
+          "status": "corrected",
+          "reason": "The report's expression drops the β³(t2/t1)² term and a bracket."
+        },
+        {
+          "name": "mode (d)",
+          "printed": 831.729,
+          "expected": 586.7,
+          "status": "corrected",
+          "reason": "The report's expression has −β inside the root; with the rope effect corrected too, mode (d) governs."
+        },
+        {
+          "name": "mode (e)",
+          "printed": 1119,
+          "expected": 738.3,
+          "status": "corrected",
+          "reason": "As mode (d)."
+        },
+        {
+          "name": "Fv,Rd per nail",
+          "printed": 360.777,
+          "expected": 270.8,
+          "status": "corrected",
+          "reason": "Governed by the corrected mode (d)."
+        },
+        {
+          "name": "nail utilization",
+          "printed": 0.8186,
+          "expected": 1.0905,
+          "status": "corrected",
+          "reason": "17.719 kN on 2 × 30 nails is 295.3 N a nail; 32.7 nails a side are needed, 30 are given."
+        },
+        {
+          "name": "a1 required",
+          "printed": 22.525,
+          "expected": 22.525,
+          "status": "reference"
+        },
+        {
+          "name": "loaded end a3,t required",
+          "printed": null,
+          "expected": 39.75,
+          "status": "corrected",
+          "reason": "Not checked in the report; Table 8.2 asks (10 + 5 cos α)d = 15d, and Fig 19 gives 30 mm."
+        },
+        {
+          "name": "plywood tension",
+          "printed": 0.82,
+          "expected": 0.8203,
+          "status": "reference",
+          "note": "The report adds a bending term of its own (0.082) for 0.902; EC5 gives none for this case."
+        }
+      ]
+    },
+    "bolted heel": {
+      "page": "30-36",
+      "member": "heel, top chord to bottom chord",
+      "input": {
+        "kind": "bolted-steel",
+        "kmod": 0.8,
+        "trussLength": 9.6,
+        "plate": {
+          "t": 8
+        },
+        "bolt": {
+          "d": 14,
+          "fu": 400
+        },
+        "member": {
+          "b": 50,
+          "h": 150,
+          "material": "C24"
+        },
+        "groups": [
+          {
+            "name": "top chord",
+            "origin": [
+              0,
+              0
+            ],
+            "angle": 18,
+            "fasteners": [
+              [
+                143.82,
+                28
+              ],
+              [
+                213.82,
+                28
+              ],
+              [
+                283.82,
+                28
+              ],
+              [
+                316.18,
+                -28
+              ],
+              [
+                386.18,
+                -28
+              ],
+              [
+                456.18,
+                -28
+              ]
+            ],
+            "force": [
+              -28.002908,
+              -9.098696
+            ]
+          },
+          {
+            "name": "bottom chord",
+            "origin": [
+              0,
+              0
+            ],
+            "angle": 0,
+            "fasteners": [
+              [
+                426.866,
+                28
+              ],
+              [
+                496.866,
+                28
+              ],
+              [
+                566.866,
+                28
+              ],
+              [
+                426.866,
+                -28
+              ],
+              [
+                496.866,
+                -28
+              ],
+              [
+                566.866,
+                -28
+              ]
+            ]
+          }
+        ]
+      },
+      "assumed": "Bolt positions are the report's Table 5 coordinates about each group's centroid. The report gives the eccentricity, 153.54 mm, but not the plate; group 2's centroid sits 496.866 mm along the bottom chord from the heel, which gives that eccentricity and fixes the moment's sense. Group 1's position along the top chord does not change a result.",
+      "values": [
+        {
+          "name": "fh,0,k",
+          "printed": 24.682,
+          "expected": 24.682,
+          "status": "reference"
+        },
+        {
+          "name": "k90",
+          "printed": 1.56,
+          "expected": 1.56,
+          "status": "reference"
+        },
+        {
+          "name": "My,Rk",
+          "printed": 114581.404,
+          "expected": 114581.4,
+          "status": "reference"
+        },
+        {
+          "name": "mode (j)",
+          "printed": 8638.7,
+          "expected": 8638.7,
+          "status": "reference",
+          "note": "Printed once as 8683.7, a transposition; the text gives 8639."
+        },
+        {
+          "name": "mode (k)",
+          "printed": 10233.498,
+          "expected": 10233.5,
+          "status": "reference"
+        },
+        {
+          "name": "Fv,Rd per shear plane",
+          "printed": 5316.12,
+          "expected": 5316.12,
+          "status": "reference",
+          "note": "γM is printed as 1.2 but 1.3 is used."
+        },
+        {
+          "name": "polar moment, group 1",
+          "printed": null,
+          "expected": 68865.95,
+          "status": "reference",
+          "note": "From the Table 5 columns."
+        },
+        {
+          "name": "polar moment, group 2",
+          "printed": null,
+          "expected": 24304,
+          "status": "reference"
+        },
+        {
+          "name": "plate moment N·e",
+          "printed": 4520.83,
+          "expected": 4520.83,
+          "status": "reference",
+          "note": "kN·mm: 29.444 kN × 153.54 mm."
+        },
+        {
+          "name": "Table 6 FRd at α = 26.95°",
+          "printed": 4767.66,
+          "expected": 4767.66,
+          "status": "reference"
+        },
+        {
+          "name": "Table 6 FRd at α = 61.89°",
+          "printed": 3702.8,
+          "expected": 3702.8,
+          "status": "reference"
+        },
+        {
+          "name": "Table 6 FRd at α = 18.24°",
+          "printed": 5039.57,
+          "expected": 5039.57,
+          "status": "reference"
+        },
+        {
+          "name": "nef, a row of 3 at a1 = 70 mm",
+          "printed": null,
+          "expected": 2.1167,
+          "status": "corrected",
+          "reason": "Ignored in the report; eq. (8.34)."
+        },
+        {
+          "name": "governing bolt force",
+          "printed": 12606.39,
+          "expected": 9833.2,
+          "status": "corrected",
+          "reason": "The report applies each bolt's moment force along its radius; the elastic method (Swedish Wood Vol. 1, 4.15.1) applies it at right angles. Group 2's angles to the grain are also measured from 18°, where its grain is horizontal."
+        },
+        {
+          "name": "governing bolt utilization",
+          "printed": 1.186,
+          "expected": 1.4158,
+          "status": "corrected",
+          "reason": "Bolt 6 of group 1: 4.917 kN a shear plane at 50.4° to the grain against 3.473 kN with nef. The report's 6303 N against 5316 N also judged it to fail; 4 of the 12 bolts fail."
+        }
+      ]
+    }
+  }
 }

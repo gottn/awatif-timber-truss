@@ -27,7 +27,7 @@ export function memberOf(p: MemberParams, length: number): Member {
   return {
     section: { b: p.b, h: p.h },
     timber: timber(p.material),
-    factors: { kmod: kmodSolid(p.serviceClass, p.loadDuration), gammaM: basis.gammaM },
+    factors: { kmod: kmodSolid(p.serviceClass, p.loadDuration), gammaM: basis.gammaM.timber },
     kcr: basis.kcr,
     lengths: { y: p.lengths?.y ?? length, z: p.lengths?.z ?? length, lateral: p.lengths?.lateral ?? length },
     nodeLoaded: p.nodeLoaded ?? false,
