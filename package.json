@@ -1,6 +1,6 @@
 {
   "name": "@awatif/timber-truss",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "EN 1995-1-1 design of timber roof trusses for Awatif: members, nailed and bolted gusset joints, and a report ready for sign-off",
   "license": "MIT",
   "type": "module",
