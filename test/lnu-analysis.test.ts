@@ -3,10 +3,11 @@
 // The appendix works in kN and m with Y vertical; core has Z vertical.
 import { expect, test } from "vitest";
 import { createEngine } from "awatif/plugin/skills/awatif-model/scripts/engine";
-import { timberTruss } from "../src";
+import { EN338, stationsOf, timberTruss } from "../src";
 
-const E = 24000; // MPa, the appendix's 24e6 kN/m² for every element
-const G = 1e6; // only torsion uses G; out of plane, it just has to be stiff
+// The appendix's 24e6 kN/m² for every element; only torsion uses G, and out of
+// the plane it just has to be stiff
+const material = { ...EN338.C24, name: "appendix", source: "report p38", E0mean: 24000, Gmean: 1e6 };
 
 const model = {
   points: [
@@ -42,9 +43,9 @@ const model = {
     { name: "Chords", templateId: "line-mesh", geometry: [1, 2, 3, 4, 5, 6, 7], params: { divisions: 40 } },
   ],
   design: [
-    { name: "Top chord 50x125", templateId: "timber-truss:member", geometry: [1, 2, 3, 4], params: { b: 50, h: 125, E, G } },
-    { name: "Bottom chord 50x100", templateId: "timber-truss:member", geometry: [5, 6, 7], params: { b: 50, h: 100, E, G } },
-    { name: "Webs 50x75", templateId: "timber-truss:member", geometry: [8, 9, 10, 11], params: { b: 50, h: 75, E, G } },
+    { name: "Top chord 50x125", templateId: "timber-truss:member", geometry: [1, 2, 3, 4], params: { b: 50, h: 125, material } },
+    { name: "Bottom chord 50x100", templateId: "timber-truss:member", geometry: [5, 6, 7], params: { b: 50, h: 100, material } },
+    { name: "Webs 50x75", templateId: "timber-truss:member", geometry: [8, 9, 10, 11], params: { b: 50, h: 75, material } },
   ],
   plugins: [timberTruss],
 };
@@ -59,8 +60,8 @@ const appendix = {
   ],
   // [line, max (sagging), min (hogging)]
   M: [[1, 0.92803, -1.22781], [2, 0.92803, -1.22781], [5, 0.32394, -0.29777], [6, 0.16303, -0.29777]],
-  // [line, start, end, load perpendicular to the member in kN/m]
-  V: [[1, 1.85653, -2.82963, 1.952569245 * Math.cos(Math.atan(0.779807271 / 2.4))], [5, 0.48295, -0.66905, 0.36]],
+  // [line, start, end]
+  V: [[1, 1.85653, -2.82963], [5, 0.48295, -0.66905]],
 } as const;
 
 test("core reproduces the appendix forces within 1 %", async () => {
@@ -82,14 +83,13 @@ test("core reproduces the appendix forces within 1 %", async () => {
     near(Math.max(...sagging), max);
     near(Math.min(...sagging), min);
   }
-  // Core gives each mesh element one shear, the value at its middle, so a line's
-  // end shear reads q·Δ/2 below the true end value (Δ: element length).
-  for (const [line, start, end, q] of appendix.V) {
-    const f = forces(line);
-    const span = line === 5 ? 3.2 : 2.523508;
-    const half = (q * span) / f.length / 2;
-    near(Math.abs(f[0].Vz[0]), Math.abs(start) - half);
-    near(Math.abs(f[f.length - 1].Vz[1]), Math.abs(end) - half);
+  // Core gives each mesh element one shear, at its middle; stationsOf rebuilds
+  // the end shears, which the appendix gives exactly.
+  for (const [line, start, end] of appendix.V) {
+    const elementIndices = results.geometryMapping.lineToElements.get(line)!;
+    const stations = stationsOf({ elementIndices, elementForces: forces(line) }, line === 5 ? 3.2 : Math.hypot(2.4, 0.779807271));
+    near(Math.abs(stations[0].Vz), Math.abs(start));
+    near(Math.abs(stations[stations.length - 1].Vz), Math.abs(end));
   }
 
   // Equilibrium: the two vertical reactions carry the whole load (report p9: R1 = 11.583 kN)

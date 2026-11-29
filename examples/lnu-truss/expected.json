@@ -1,0 +1,49 @@
+{
+  "source": "Timber roof truss design, 2018 university course project (LNU): 9.6 m span, 18° pitch, 1.2 m spacing, service class 1",
+  "pages": "Report pages are PDF pages; the printed page footer is one lower.",
+  "status": {
+    "reference": "reproduced as printed",
+    "corrected": "the printed value is wrong; the reason says why, and printedWith reproduces the printed value from the report's own mistake"
+  },
+  "materials": {
+    "C18": { "base": "C18", "ft0k": 11, "fc0k": 18, "E005": 6000, "source": "report p17 (DTS Vol 2, EN 338:2009 values)" },
+    "C24": { "base": "C24", "ft0k": 14, "fc0k": 21, "fmk": 24, "E005": 7400, "source": "report p19 (DTS Vol 2, EN 338:2009 values)" }
+  },
+  "members": [
+    {
+      "member": "3-7", "page": 17, "check": "6.1", "section": [50, 50], "material": "C18", "kmod": 0.8,
+      "forces": { "N": 8.17742 }, "printed": 0.388, "expected": 0.3879, "status": "reference"
+    },
+    {
+      "member": "2-7", "page": 19, "check": "6.23", "section": [50, 50], "material": "C18", "kmod": 0.8,
+      "forces": { "N": -6.3937 }, "lef": 1.1163, "printed": 0.268, "expected": 0.5085, "status": "corrected",
+      "reason": "The report's I = 1.760e6 mm⁴ belongs to a 50 × 75 section. A 50 × 50 web has I = 5.208e5 mm⁴, i = 14.43 mm, λ = 77.3, λrel = 1.348, kc = 0.454.",
+      "printedWith": { "i": 26.533 }
+    },
+    {
+      "member": "1-7", "page": 20, "check": "6.17", "section": [50, 150], "material": "C24", "kmod": 0.6,
+      "forces": { "N": 28.154, "My": 0.324 }, "printed": 0.737, "expected": 0.737, "status": "reference",
+      "note": "Printed as eq. (6.1); the combined check is eq. (6.17)."
+    },
+    {
+      "member": "1-2 along the member", "page": 22, "check": "6.23", "section": [50, 150], "material": "C24", "kmod": 0.8,
+      "forces": { "N": -29.44, "My": 0.928 }, "lef": 2.0188, "printed": 0.701, "expected": 0.7008, "status": "reference"
+    },
+    {
+      "member": "1-2 at node 2", "page": 22, "check": "6.23", "section": [50, 150], "material": "C24", "kmod": 0.8,
+      "forces": { "N": -29.44, "My": 1.228 }, "lef": 1.5141, "printed": 0.665, "expected": 0.7735, "status": "corrected",
+      "reason": "At the support the report uses the span stress σm,d = 4.949 N/mm²; the support moment 1.228 kNm gives 6.549 N/mm².",
+      "printedWith": { "My": 0.928 }
+    },
+    {
+      "member": "2-3 along the member", "page": 24, "check": "6.23", "section": [50, 150], "material": "C24", "kmod": 0.8,
+      "forces": { "N": -24.946, "My": 0.928 }, "lef": 2.0188, "printed": 0.645, "expected": 0.645, "status": "reference"
+    },
+    {
+      "member": "2-3 at node 2", "page": 24, "check": "6.23", "section": [50, 150], "material": "C24", "kmod": 0.8,
+      "forces": { "N": -24.946, "My": 1.228 }, "lef": 1.5141, "printed": 0.615, "expected": 0.7231, "status": "corrected",
+      "reason": "As for 1-2: the support moment 1.228 kNm, not the span moment, acts at node 2.",
+      "printedWith": { "My": 0.928 }
+    }
+  ]
+}
