@@ -3,7 +3,7 @@
 // The appendix works in kN and m with Y vertical; core has Z vertical.
 import { expect, test } from "vitest";
 import { createEngine } from "awatif/plugin/skills/awatif-model/scripts/engine";
-import { EN338, stationsOf, timberTruss } from "../src";
+import { EN338, finkTruss, stationsOf, timberTruss, type Analysis } from "../src";
 
 // The appendix's 24e6 kN/m² for every element; only torsion uses G, and out of
 // the plane it just has to be stiff
@@ -64,19 +64,21 @@ const appendix = {
   V: [[1, 1.85653, -2.82963], [5, 0.48295, -0.66905]],
 } as const;
 
-test("core reproduces the appendix forces within 1 %", async () => {
-  const results = (await createEngine(model)).getAll();
-  expect(results.status.success).toBe(true);
+function expectAppendix(results: Analysis) {
 
   const forces = (line: number) =>
     results.geometryMapping.lineToElements.get(line)!.map((e) => results.internalForces.get(e)!);
   const near = (got: number, want: number) =>
     expect(Math.abs(got - want), `${got} vs ${want}`).toBeLessThanOrEqual(0.01 * Math.abs(want));
 
+  const ends = (line: number) => {
+    const s = stationsOf({ elementIndices: results.geometryMapping.lineToElements.get(line)!, elementForces: forces(line) }, 1);
+    return [s[0], s[s.length - 1]];
+  };
   for (const [line, start, end] of appendix.N) {
-    const f = forces(line);
-    near(-f[0].N[0], start);
-    near(-f[f.length - 1].N[1], end);
+    const [first, last] = ends(line);
+    near(first.N, start);
+    near(last.N, end);
   }
   for (const [line, max, min] of appendix.M) {
     const sagging = forces(line).flatMap((f) => f.My.map((m) => -m));
@@ -97,4 +99,25 @@ test("core reproduces the appendix forces within 1 %", async () => {
   const lift = [1, 5].map((p) => results.reactions[results.geometryMapping.pointToNodes.get(p)![0]][2]);
   near(lift[0] + lift[1], total);
   near(lift[0], 11.583);
+}
+
+test("core reproduces the appendix forces within 1 %", async () => {
+  const results = (await createEngine(model)).getAll();
+  expect(results.status.success).toBe(true);
+  expectAppendix(results);
+});
+
+test("finkTruss builds the appendix model: the same forces", async () => {
+  const fe = finkTruss({
+    span: 9.6, pitch: 18, spacing: 1.2, serviceClass: 1, divisions: 40,
+    topChord: { b: 50, h: 125, material }, bottomChord: { b: 50, h: 100, material }, webs: { b: 50, h: 75, material },
+    loads: { roof: 0.6, ceiling: 0.3, snow: { load: 1.08, action: "snow", duration: "medium-term" } },
+  });
+  fe.loadCombinations.push({ name: "appendix", factors: { G: 1, S: 1 } }); // the appendix takes G + S unfactored
+  const engine = await createEngine(fe);
+  const next = engine.next();
+  engine.setActiveLoad("appendix");
+  const results = await next;
+  expect(results.status.success).toBe(true);
+  expectAppendix(results);
 });

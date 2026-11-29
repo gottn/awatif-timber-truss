@@ -56,15 +56,17 @@ function atStation(m: Member, s: Station): Check[] {
 }
 
 // Core's element forces as stations at the element ends, in this tool's signs:
-// core's N is compression positive. Core gives each element one shear, the value
-// at its middle, so the shear at an element end is interpolated between the two
-// neighbouring middles and extrapolated at the ends of the line: exact for a
-// uniformly distributed load.
+// core's N is compression positive. Core gives each element one axial force and
+// one shear, the values at its middle (its element forces come from the end
+// displacements and leave out the load inside the element). So N and V at an
+// element end are interpolated between the neighbouring middles and extrapolated
+// at the ends of the line: exact for a uniformly distributed load. The end moments
+// miss only wΔ²/12 of each element's own load, under 0.1 % at 40 elements a chord.
 // shortcut: equal element lengths assumed, as line-mesh makes them; pass element lengths if a mesh ever varies.
 export function stationsOf({ elementForces: e }: LineElementForces, length: number): Station[] {
   const n = e.length;
-  const atEnd = (key: "Vz" | "Vy", j: number) => {
-    const mid = e.map((f) => f[key][0]);
+  const atNode = (key: "N" | "Vz" | "Vy", j: number) => {
+    const mid = e.map((f) => (f[key][0] + f[key][1]) / 2);
     if (n === 1) return mid[0];
     if (j === 0) return mid[0] + (mid[0] - mid[1]) / 2;
     if (j === n) return mid[n - 1] + (mid[n - 1] - mid[n - 2]) / 2;
@@ -73,11 +75,11 @@ export function stationsOf({ elementForces: e }: LineElementForces, length: numb
   return e.flatMap((f, i) =>
     ([0, 1] as const).map((end) => ({
       x: ((i + end) * length) / n,
-      N: -f.N[end],
+      N: -atNode("N", i + end),
       My: f.My[end],
       Mz: f.Mz[end],
-      Vz: atEnd("Vz", i + end),
-      Vy: atEnd("Vy", i + end),
+      Vz: atNode("Vz", i + end),
+      Vy: atNode("Vy", i + end),
     })),
   );
 }

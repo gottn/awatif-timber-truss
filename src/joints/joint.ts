@@ -178,7 +178,7 @@ export function checkJoint(joint: JointInput, c: JointContext): JointDesign {
 
   checks.push(jointForce(joint, c));
   if (joint.kind === "nailed-plywood") {
-    const p = plywoodPlate(joint, plate.moment, c);
+    const p = plywoodPlate(joint, groups, c);
     if (typeof p === "string") notes.push(p);
     else checks.push(p);
   } else notes.push("The steel plates are not checked: bearing, net section and buckling are EN 1993 checks.");
@@ -281,30 +281,39 @@ function jointForce(joint: JointInput, c: JointContext): Check {
   };
 }
 
-// The plywood plates across the joint line of a centric joint, gross section. An eccentric
-// gusset's critical section is not checked; the report says so.
-function plywoodPlate(joint: Extract<JointInput, { kind: "nailed-plywood" }>, moment: number, c: JointContext): Check | string {
+// The plywood plates of a splice (two groups on one line), gross section at the
+// joint point: the axial force and the moment of one side's forces there, against
+// the axial strength at the plate's edge. Other gussets' critical sections are
+// not checked; the report says so.
+function plywoodPlate(joint: Extract<JointInput, { kind: "nailed-plywood" }>, groups: GroupResult[], c: JointContext): Check | string {
   const p = joint.plywood;
-  if (joint.groups.length !== 2 || Math.abs(moment) > 1e-6 || !p.height)
-    return `The plywood plates of ${joint.name} are not checked: ${!p.height ? "no plate height was given" : "the gusset is eccentric, and its critical section is outside this tool"}.`;
-  // the group whose member's force was given; the other one balances it
-  const g = joint.groups.find((group) => group.force)!;
-  const [fx, fz] = g.force!;
-  const N = Math.hypot(fx, fz);
+  const [a, b] = joint.groups;
+  const collinear = joint.groups.length === 2 && Math.abs(Math.abs(((a.angle - b.angle + 540) % 360) - 180) - 180) < 1;
+  if (!collinear || !p.height)
+    return `The plywood plates of ${joint.name} are not checked: ${!p.height ? "no plate height was given" : "only a splice's plates are, and this gusset's critical section is outside this tool"}.`;
+  const gi = joint.groups.findIndex((g) => g.force);
+  const g = joint.groups[gi];
+  const r = groups[gi];
   const axis = axisOf(g.angle);
-  const tension = fx * axis[0] + fz * axis[1] > 0; // the member pulls on the plate
-  const sigma = (N * 1e3) / (2 * p.t * p.height);
+  const [fx, fz] = r.force;
+  const N = fx * axis[0] + fz * axis[1]; // + when the member pulls on the plate
+  const arm: Vec = [r.centroid[0] - g.origin[0], r.centroid[1] - g.origin[1]];
+  const M = Math.abs(r.moment + arm[0] * fz - arm[1] * fx); // kN·mm about the joint point
+  const A = 2 * p.t * p.height;
+  const W = (2 * p.t * p.height ** 2) / 6;
+  const sigma = (Math.abs(N) * 1e3) / A + (M * 1e3) / W;
+  const tension = N > 0;
   const fk = tension ? p.ft0k : p.fc0k;
   const fd = (c.kmod * fk) / c.gammaM.plywood;
   const u = sigma / fd;
   const s = tension ? "t" : "c";
   return {
     id: "plates", clause: "2.4.1, eq. (2.14); EN 636 class values", title: `Plywood plates in ${tension ? "tension" : "compression"}`,
-    formula: `σ${s},d = N / (2 t h);  σ${s},d / f${s},0,d ≤ 1`,
-    substituted: `${fmt(N * 1e3)} / (2 · ${fmt(p.t)} · ${fmt(p.height)}) = ${fmt(sigma)};  ${fmt(sigma)} / ${fmt(fd)} = ${fmt(u)}`,
-    values: [v("N", N, "kN", "plate forces"), v("t", p.t, "mm", p.name), v("h", p.height, "mm", "plate depth at the joint line"),
-      v(`f${s},0,k`, fk, "N/mm²", p.source), v("kmod", c.kmod, "", "Table 3.1, plywood"), v("γM", c.gammaM.plywood, "", "Table 2.3"),
-      v(`f${s},0,d`, fd, "N/mm²", "eq. (2.14)")],
+    formula: `σ = N / (2 t h) + M / (2 t h² / 6);  σ / f${s},0,d ≤ 1`,
+    substituted: `${fmt(Math.abs(N) * 1e3)} / ${fmt(A)} + ${fmt(M * 1e3)} / ${fmt(W)} = ${fmt(sigma)};  ${fmt(sigma)} / ${fmt(fd)} = ${fmt(u)}`,
+    values: [v("N", Math.abs(N), "kN", "plate forces"), v("M", M / 1e3, "kNm", "about the joint point"), v("t", p.t, "mm", p.name),
+      v("h", p.height, "mm", "plate depth at the joint"), v(`f${s},0,k`, fk, "N/mm²", p.source), v("kmod", c.kmod, "", "Table 3.1, plywood"),
+      v("γM", c.gammaM.plywood, "", "Table 2.3"), v(`f${s},0,d`, fd, "N/mm²", "eq. (2.14)")],
     utilization: u, limit: 1,
   };
 }

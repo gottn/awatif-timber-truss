@@ -12,6 +12,7 @@ export type Check = {
   utilization: number; // passes when ≤ limit
   limit: number; // 1, or lower where a rule says so (9.2.1(1): 0.9)
   at?: string; // where along the member
+  combination?: string; // the load combination it governs in
 };
 
 // Four significant figures, as a calc sheet prints them.

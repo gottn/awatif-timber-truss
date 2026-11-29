@@ -11,3 +11,7 @@ const KMOD_SOLID: Record<ServiceClass, Record<Duration, number>> = {
 
 export const kmodSolid = (serviceClass: ServiceClass, duration: Duration) =>
   KMOD_SOLID[serviceClass][duration];
+
+// Table 3.2, kdef: solid timber, and plywood of an EN 636 type the service class allows
+export const kdefSolid = (serviceClass: ServiceClass) => ({ 1: 0.6, 2: 0.8, 3: 2.0 })[serviceClass];
+export const kdefPlywood = (serviceClass: ServiceClass) => ({ 1: 0.8, 2: 1.0, 3: 2.5 })[serviceClass];
