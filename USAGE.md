@@ -57,7 +57,7 @@ export default model;
 - Lines: top chord 1 to 4, bottom chord 5 to 7, webs 8 to 11.
 - `splices: [{ line, at }]` adds a joint point `at` m along a line. Each splice appends one point and one line.
 
-For another truss shape, build the same `TrussModel` by hand: `points`, `lines`, `supports`, `releases`, `loads`, one `design` entry per line with `templateId: "timber-truss:member"`, and the `truss` spec. Follow what `finkTruss` returns. `examples/lnu-truss/` is a complete example.
+For another truss shape, build the same `TrussModel` by hand: `points`, `lines`, `supports`, `releases`, `loads`, one `design` entry per line with `templateId: "timber-truss:member"`, and the `truss` spec. Follow what `finkTruss` returns. `examples/fink-truss/` is a complete example.
 
 ## Joints
 

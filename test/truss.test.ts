@@ -55,7 +55,7 @@ describe("Fink generator", () => {
     loads: { roof: 0.5, ceiling: 0.25, snow: { load: 0.8, action: "snow", duration: "short-term" } },
     splices: [{ line: 6, at: 1 }],
   });
-  test("points and lines as the course project numbers them, a splice appended", () => {
+  test("points 1-7 and lines 1-11 as USAGE.md numbers them, a splice appended", () => {
     expect(t.points[2]).toEqual([6, 0, 6 * Math.tan((25 * Math.PI) / 180)]);
     expect(t.lines).toHaveLength(12);
     expect(t.lines[5]).toEqual([7, 8]);

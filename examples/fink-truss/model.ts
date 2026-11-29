@@ -1,6 +1,6 @@
-// The roof truss of a 2018 university course project (LNU), designed with this
-// tool: a 9.6 m Fink truss at 18°, trusses at 1.2 m, service class 1. Where the
-// tool's results differ from the project's, see README.md.
+// Worked example: a 9.6 m Fink roof truss at 18°, trusses at 1.2 m, service class 1,
+// with a nailed plywood bottom chord splice and a bolted steel heel. README.md
+// gives the results.
 import { designAndReport, finkTruss, toolMeta, type CreateEngine, type JointSpec, type TrussModel } from "@awatif/timber-truss";
 
 export const model = finkTruss({
@@ -15,8 +15,8 @@ export const model = finkTruss({
   loads: { roof: 0.6, ceiling: 0.3, snow: { load: 1.08, action: "snow, Nordic", duration: "medium-term" } },
   // the bottom chord splice sits at the contraflexure point, 0.648 m from point 7
   splices: [{ line: 6, at: 0.648 }],
-  bearing: { length: 100, overhang: 0 }, // assumed: the project gives no bearing
-  restraint: { top: 0.6 }, // assumed: roof battens at 600 mm hold the top chord; the project checks only in-plane buckling
+  bearing: { length: 100, overhang: 0 }, // assumed: 100 mm bearing, no overhang
+  restraint: { top: 0.6 }, // assumed: roof battens at 600 mm hold the top chord out of plane
 });
 
 // Plywood gussets, 12 mm F30, nailed from both sides: 6 x 5 nails 2.65 x 40 mm in
@@ -28,8 +28,8 @@ const splice: JointSpec = {
   kind: "nailed-plywood",
   plywood: {
     name: "plywood F30, 12 mm", t: 12, rhok: 493.8, ft0k: 12, fc0k: 12, height: 150,
-    rhomean: 560, // assumed: the project gives only the characteristic density
-    source: "project p25; F30 per Swedish Wood, Design of timber structures Vol. 2, Table 3.11",
+    rhomean: 560, // assumed mean density, used for joint slip
+    source: "F30 per Swedish Wood, Design of timber structures Vol. 2, Table 3.11",
   },
   nail: { d: 2.65, length: 40, fu: 650, head: 5.3 }, // head assumed at 2d
   groups: [
@@ -38,7 +38,7 @@ const splice: JointSpec = {
   ],
 };
 
-// Steel gussets, 8 mm, with six M14 bolts in each chord (the project's Table 5 layout)
+// Steel gussets, 8 mm, with six M14 bolts in each chord
 const heel: JointSpec = {
   name: "heel",
   point: 1,
@@ -55,13 +55,13 @@ model.truss.joints.push(splice, heel);
 
 export const project = { title: "Worked example: 9.6 m Fink roof truss", number: "EX-01", revision: "A" };
 
-// What this example assumes beyond the project; the report lists each for approval
+// What this example assumes; the report lists each for approval
 export const assumptions = [
   "Roof battens at 600 mm restrain the top chord out of its plane.",
   "Each heel bears on 100 mm, with no overhang beyond the bearing.",
-  "The plywood's mean density is 560 kg/m³; the project gives only its characteristic density.",
+  "The plywood's mean density is 560 kg/m³, used for joint slip.",
   "The nails' head diameter is 2d = 5.3 mm.",
-  "The steel gusset's bolt groups sit where the project's printed eccentricity, 153.54 mm, places them.",
+  "The steel gusset's bolt groups give an eccentricity of 153.54 mm at the heel.",
   "Snow is a medium-term action with the Nordic ψ values of EN 1990 Table A1.1.",
 ];
 

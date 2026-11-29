@@ -8,5 +8,5 @@ Status: not on npm. An engineer adds the tool to an Awatif project with the plug
 npm install
 npm test          # golden tests against a worked example
 npm run typecheck # our files only: core ships TypeScript that does not type-check yet
-node scripts/report.mjs examples/lnu-truss/model.ts out/report.html  # design a model and write its report
+node scripts/report.mjs examples/fink-truss/model.ts out/report.html  # design a model and write its report
 ```

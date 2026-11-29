@@ -1,10 +1,10 @@
-// Golden layer 3: the 2018 course project's truss through the whole tool, with
+// Golden layer 3: the worked example's truss through the whole tool, with
 // EN 1990 recommended factors. No published answer exists for this design, so the
 // test holds the parts together: equilibrium, superposition, the oracle on the
 // governing members, and each joint and bearing against its own inputs.
 import { beforeAll, describe, expect, test } from "vitest";
 import { createEngine } from "awatif/plugin/skills/awatif-model/scripts/engine";
-import model from "../examples/lnu-truss/model";
+import model from "../examples/fink-truss/model";
 import oracle from "./fixtures/oracle/eurocodepy-members.json";
 import { designTruss, endForce, fasteners, type Analysis, type TrussDesign } from "../src";
 
@@ -26,7 +26,7 @@ beforeAll(async () => {
 const sum = (a: Analysis, point: number, lines: number[]) =>
   lines.reduce((s, l) => { const f = endForce(a, model, l, point).force; return [s[0] + f[0], s[1] + f[1]]; }, [0, 0]);
 
-describe("the 2018 course project's truss, designed by the tool", () => {
+describe("the worked example's truss, designed by the tool", () => {
   test("combinations: eq. (6.10), kmod from the shortest load in each", () => {
     expect(design.combinations.map((c) => [c.name, c.duration, c.kmod])).toEqual([
       ["ULS 1.35 G", "permanent", 0.6],
@@ -105,6 +105,6 @@ describe("the 2018 course project's truss, designed by the tool", () => {
       ...design.bearings.filter((b) => b.utilization > 1).map((b) => b.id),
     ];
     expect(failing).toEqual(["top chord 1-2", "top chord 2-3", "top chord 3-4", "top chord 4-5", "bottom chord splice", "heel", "bearing at 1", "bearing at 5"]);
-    expect(fasteners.nefBolts(3, 70, 14)).toBeLessThan(3); // why the heel fails worse than the project found
+    expect(fasteners.nefBolts(3, 70, 14)).toBeLessThan(3); // nef below n: one reason the heel's bolts fail
   });
 });

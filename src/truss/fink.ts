@@ -1,5 +1,5 @@
-// A Fink (W) roof truss: top chord in quarters, bottom chord in thirds, as in the
-// 2018 course project. Points and lines are numbered as in its FE model.
+// A Fink (W) roof truss: top chord in quarters, bottom chord in thirds. Points
+// 1-7 and lines 1-11 are numbered as USAGE.md shows.
 import { type Basis, recommended } from "../basis";
 import { type Actions, type LoadCase, type Variable, combinations, recommendedActions } from "../combinations";
 import type { Duration, ServiceClass } from "../factors";

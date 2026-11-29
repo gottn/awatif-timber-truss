@@ -2,7 +2,7 @@
 // things an engineer signs for: scope, assumptions, approvals, traceability.
 import { beforeAll, describe, expect, test } from "vitest";
 import { createEngine } from "awatif/plugin/skills/awatif-model/scripts/engine";
-import model, { assumptions, project } from "../examples/lnu-truss/model";
+import model, { assumptions, project } from "../examples/fink-truss/model";
 import pkg from "../package.json";
 import { COVERS, REFUSES, canonical, designTruss, inputHash, renderReport, toolMeta, type Analysis, type Check, type ReportMeta, type TrussDesign } from "../src";
 
