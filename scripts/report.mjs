@@ -27,23 +27,13 @@ const tool = await load(join(root, "src/index.ts"));
 const example = await load(modelPath);
 const model = example.default;
 
-const engine = await engineModule.createEngine(model);
-const analyze = async (name) => {
-  if (engine.getAll().activeLoad === name) return engine.getAll();
-  const next = engine.next();
-  engine.setActiveLoad(name);
-  return next;
-};
-const design = await tool.designTruss(model, analyze);
-
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const core = JSON.parse(readFileSync(join(root, "node_modules/awatif/components/package.json"), "utf8"));
 const commit = pkg.devDependencies.awatif.split("#")[1]?.slice(0, 8);
-const html = tool.renderReport(design, model, {
+const { design, html } = await tool.designAndReport(model, engineModule.createEngine, {
   project: example.project ?? { title: "Timber roof truss", revision: "A" },
   tool: { name: pkg.name, version: pkg.version }, // unpublished: no integrity
   core: `@awatif/components ${core.version} (madil4/awatif ${commit})`,
-  inputHash: await tool.inputHash(model),
   generated: new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC",
   assumptions: example.assumptions,
 });

@@ -8,16 +8,19 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
     "examples",
-    "USAGE.md"
+    "USAGE.md",
+    "NOTICE"
   ],
   "scripts": {
     "test": "vitest run",
-    "typecheck": "! tsc --noEmit | grep -E '^(src|test|examples|tsconfig)|^error'"
+    "typecheck": "! tsc --noEmit | grep -E '^(src|test|examples|tsconfig)|^error'",
+    "build": "rm -rf dist && ! tsc -p tsconfig.build.json | grep -E '^(src|tsconfig)|^error'"
   },
   "peerDependencies": {
     "@awatif/components": "^3.5.0",

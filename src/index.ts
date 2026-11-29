@@ -20,3 +20,4 @@ export { COVERS, REFUSES } from "./scope";
 export type { AnalysisSummary } from "./truss/design";
 export { renderReport, checkBlock, type ReportMeta } from "./report/report";
 export { inputHash, canonical } from "./report/hash";
+export { designAndReport, toolMeta, type CreateEngine, type Engine } from "./report/run";

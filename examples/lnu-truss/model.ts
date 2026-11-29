@@ -1,7 +1,7 @@
 // The roof truss of a 2018 university course project (LNU), designed with this
 // tool: a 9.6 m Fink truss at 18°, trusses at 1.2 m, service class 1. Where the
 // tool's results differ from the project's, see README.md.
-import { finkTruss, type JointSpec } from "@awatif/timber-truss";
+import { designAndReport, finkTruss, toolMeta, type CreateEngine, type JointSpec, type TrussModel } from "@awatif/timber-truss";
 
 export const model = finkTruss({
   span: 9.6,
@@ -64,5 +64,13 @@ export const assumptions = [
   "The steel gusset's bolt groups sit where the project's printed eccentricity, 153.54 mm, places them.",
   "Snow is a medium-term action with the Nordic ψ values of EN 1990 Table A1.1.",
 ];
+
+// The report, for the live app's Report button and `analyze.mjs --report`. In a
+// project, pass its package-lock.json to toolMeta so the report names the exact
+// installed version: toolMeta(lock), with `import lock from "../../package-lock.json"`.
+export const report = async (current: TrussModel, host: { createEngine: CreateEngine; core: string }) =>
+  (await designAndReport({ ...model, ...current, truss: model.truss }, host.createEngine, {
+    project, assumptions, tool: toolMeta(), core: host.core, generated: new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC",
+  })).html;
 
 export default model;
