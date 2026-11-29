@@ -16,7 +16,7 @@ It copies this tool's files from the registry-approved commit into `tools/timber
 
 Ask the engineer for each of these. If they don't know a value, stop rather than pick one:
 - **Geometry:** span, pitch, truss spacing.
-- **Loads:** roof, ceiling and snow loads in kN/m². Snow's load-duration class (medium-term or short-term) and its ψ category from EN 1990 Table A1.1: `"snow, Nordic"` for Finland, Iceland, Norway and Sweden, `"snow, above 1000 m"` for other sites above 1000 m, else `"snow"`.
+- **Loads:** roof, ceiling and snow loads in kN/m². The tool adds no self-weight, so the roof and ceiling loads must include the truss's own weight: ask whether they do. Snow's load-duration class (medium-term or short-term) and its ψ category from EN 1990 Table A1.1: `"snow, Nordic"` for Finland, Iceland, Norway and Sweden, `"snow, above 1000 m"` for other sites above 1000 m, else `"snow"`.
 - **Service class.**
 - **Members:** timber class (C14 to C50) and size b × h in mm for the chords and the webs.
 - **Restraints:** the spacing that holds the top chord out of plane (battens, purlins).
