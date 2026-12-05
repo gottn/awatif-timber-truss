@@ -17,7 +17,6 @@ if (!modelPath || !outPath) {
 const server = await createServer({
   root, configFile: false, logLevel: "error", appType: "custom",
   server: { middlewareMode: true, hmr: false, ws: false },
-  resolve: { alias: { "@awatif/timber-truss": join(root, "src/index.ts") } },
   ssr: { noExternal: [/awatif/] }, // core ships TypeScript, so Vite transforms it
 });
 const runner = createServerModuleRunner(server.environments.ssr);
@@ -32,7 +31,7 @@ const core = JSON.parse(readFileSync(join(root, "node_modules/awatif/components/
 const commit = pkg.devDependencies.awatif.split("#")[1]?.slice(0, 8);
 const { design, html } = await tool.designAndReport(model, engineModule.createEngine, {
   project: example.project ?? { title: "Timber roof truss", revision: "A" },
-  tool: tool.toolMeta(), // run from the repo: no repo or commit, so the report flags it
+  tool: tool.toolMeta(), // run from the repo: no clone to name
   core: `@awatif/components ${core.version} (madil4/awatif ${commit})`,
   generated: new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC",
   assumptions: example.assumptions,

@@ -42,10 +42,8 @@ export async function designAndReport(input: TrussModel, createEngine: CreateEng
   return { design, html: renderReport(design, model, { ...meta, inputHash: await inputHash(model) }) };
 }
 
-// The tool as the report names it: name, version, repo and commit from the
-// tool.lock.json that the plugin's add-tool writes beside the files it copies in.
-// Without one (run from the tool's own repo) the report flags it as unregistered.
-export type ToolLock = { name: string; version: string; repo: string; commit: string };
-export function toolMeta(lock?: ToolLock): ReportMeta["tool"] {
-  return lock ? { name: lock.name, version: lock.version, repo: lock.repo, commit: lock.commit } : { name: pkg.name, version: pkg.version };
+// The tool as the report names it: name and version from package.json, and the
+// repo and commit of the clone it ran from, when the model gives them.
+export function toolMeta(source?: { repo: string; commit: string }): ReportMeta["tool"] {
+  return { name: pkg.name, version: pkg.version, ...source };
 }

@@ -10,12 +10,7 @@
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": [],
-    "paths": {
-      "@awatif/timber-truss": [
-        "./src/index.ts"
-      ]
-    }
+    "types": []
   },
   "include": [
     "src",

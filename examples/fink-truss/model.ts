@@ -1,7 +1,7 @@
 // Worked example: a 9.6 m Fink roof truss at 18°, trusses at 1.2 m, service class 1,
 // with a nailed plywood bottom chord splice and a bolted steel heel. README.md
 // gives the results.
-import { designAndReport, finkTruss, toolMeta, type CreateEngine, type JointSpec, type TrussModel } from "@awatif/timber-truss";
+import { designAndReport, finkTruss, toolMeta, type CreateEngine, type JointSpec, type TrussModel } from "../../src";
 
 export const model = finkTruss({
   span: 9.6,
@@ -66,9 +66,8 @@ export const assumptions = [
 ];
 
 // The report, for the live app's Report button and `analyze.mjs --report`. In a
-// project, pass the tool.lock.json that add-tool wrote, so the report names the
-// tool's repo and commit: toolMeta(lock), with
-// `import lock from "../../tools/timber-truss/tool.lock.json"`.
+// project, pass the clone's repo and commit, so the report names them:
+// toolMeta({ repo: "gottn/awatif-timber-truss", commit: "<git rev-parse HEAD>" }).
 export const report = async (current: TrussModel, host: { createEngine: CreateEngine; core: string }) =>
   (await designAndReport({ ...model, ...current, truss: model.truss }, host.createEngine, {
     project, assumptions, tool: toolMeta(), core: host.core, generated: new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC",

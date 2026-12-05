@@ -1,16 +1,17 @@
 # @awatif/timber-truss: notes for agents
 
-EN 1995-1-1 design of a timber roof truss in Awatif: every member, the gusset joints you specify, the bearings, and the deflection. It ends in a calculation report for an engineer to check and sign. What it checks and leaves out is in `package.json` under `awatif.covers` and `awatif.refuses`; say both to the engineer before you start.
+EN 1995-1-1 design of a timber roof truss in Awatif: every member, the gusset joints you specify, the bearings, and the deflection. It ends in a calculation report for an engineer to check and sign. What it checks and leaves out is in `src/scope.ts`, `COVERS` and `REFUSES`; say both to the engineer before you start.
 
 ## Add it
 
-In the project root, beside `models/`, with the Awatif plugin's add-tool script (the `awatif-tools` skill):
+In the project root, beside `models/`:
 
 ```bash
-node <awatif-tools skill>/scripts/add-tool.mjs @awatif/timber-truss@<version>
+git clone https://github.com/gottn/awatif-timber-truss tools/timber-truss
+git -C tools/timber-truss rev-parse HEAD   # the commit, for the report
 ```
 
-It copies this tool's files from the registry-approved commit into `tools/timber-truss/`, checks each file's SHA-256, writes `tools/timber-truss/tool.lock.json` and links the tool. The tool runs from its TypeScript source through the plugin, which supplies `@awatif/components`.
+The tool runs from its TypeScript source through the plugin, which supplies `@awatif/components`. Don't run `npm install` inside it: the tool would load its own copy of core, and the app's core would not see its templates.
 
 ## Ask, never guess
 
@@ -29,8 +30,7 @@ A sketch rarely gives all of these. List what it shows, then ask for the rest.
 Write `models/<name>/model.ts`. For a Fink (W) truss:
 
 ```ts
-import lock from "../../tools/timber-truss/tool.lock.json";
-import { designAndReport, finkTruss, toolMeta, type CreateEngine, type TrussModel } from "@awatif/timber-truss";
+import { designAndReport, finkTruss, toolMeta, type CreateEngine, type TrussModel } from "../../tools/timber-truss/src";
 
 export const model = finkTruss({
   span: 9.6, pitch: 18, spacing: 1.2, serviceClass: 1,         // m, degrees, m
@@ -46,7 +46,7 @@ export const assumptions = ["…every value you were not given"];
 
 export const report = async (current: TrussModel, host: { createEngine: CreateEngine; core: string }) =>
   (await designAndReport({ ...model, ...current, truss: model.truss }, host.createEngine, {
-    project, assumptions, tool: toolMeta(lock), core: host.core, generated: new Date().toISOString(),
+    project, assumptions, tool: toolMeta({ repo: "gottn/awatif-timber-truss", commit: "<the commit>" }), core: host.core, generated: new Date().toISOString(),
   })).html;
 
 export default model;

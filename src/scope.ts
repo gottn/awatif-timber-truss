@@ -1,5 +1,5 @@
-// What the tool checks and what it leaves out, as package.json's "awatif" field
-// states them for the registry; a test keeps the two equal.
+// What the tool checks and what it leaves out: agents say both to the engineer
+// before they start, and the report lists what it leaves out.
 export const COVERS = [
   "Solid softwood C14 to C50 (EN 338:2016), rectangular sections, service classes 1 to 3",
   "Truss members: tension, compression, bearing, bending, shear and combined actions (6.1, 6.2)",

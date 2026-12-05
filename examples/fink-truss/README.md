@@ -9,7 +9,7 @@ A Fink roof truss designed with this tool to EN 1995-1-1, with EN 1990's recomme
 
 ```ts
 import { createEngine } from "awatif/plugin/skills/awatif-model/scripts/engine";
-import { designTruss } from "@awatif/timber-truss";
+import { designTruss } from "../../src";
 import model from "./model";
 
 const engine = await createEngine(model);
