@@ -1,8 +1,7 @@
-// Worked example: a 9.6 m Fink roof truss at 18°, trusses at 1.2 m, service class 1,
-// with a nailed plywood bottom chord splice and a bolted steel heel. README.md
-// gives the results.
-import { ComponentsType } from "@awatif/components";
-import { finkTruss, member, type JointSpec } from "../../src";
+// The golden design test's model: a 9.6 m Fink roof truss at 18°, trusses at 1.2 m,
+// service class 1, with a nailed plywood bottom chord splice and a bolted steel heel.
+import { finkTruss, type JointSpec } from "../../../src";
+import { plugins } from "../../plugins";
 
 const fink = finkTruss({
   span: 9.6,
@@ -54,22 +53,6 @@ const heel: JointSpec = {
 
 fink.truss.joints.push(splice, heel);
 
-// Core finds the tool's member template through the model's plugins
-export const model = {
-  ...fink,
-  plugins: [{ name: "@awatif/timber-truss", templates: { [ComponentsType.DESIGN]: { "timber-truss:member": member } } }],
-};
-
-export const project = { title: "Worked example: 9.6 m Fink roof truss", number: "EX-01", revision: "A" };
-
-// What this example assumes; the report lists each for approval
-export const assumptions = [
-  "Roof battens at 600 mm restrain the top chord out of its plane.",
-  "Each heel bears on 100 mm, with no overhang beyond the bearing.",
-  "The plywood's mean density is 560 kg/m³, used for joint slip.",
-  "The nails' head diameter is 2d = 5.3 mm.",
-  "The steel gusset's bolt groups give an eccentricity of 153.54 mm at the heel.",
-  "Snow is a medium-term action with the Nordic ψ values of EN 1990 Table A1.1.",
-];
+export const model = { ...fink, plugins };
 
 export default model;

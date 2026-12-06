@@ -1,7 +1,7 @@
 // Golden layer 2: the worked example's joints, a nailed plywood splice and a
 // bolted steel heel, against independent hand calculations.
 import { describe, expect, test } from "vitest";
-import expected from "../examples/fink-truss/expected.json";
+import expected from "./fixtures/fink-truss/expected.json";
 import { EN338, checkJoint, fasteners, type JointInput } from "../src";
 
 const J = expected.joints;

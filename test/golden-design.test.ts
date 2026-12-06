@@ -4,7 +4,7 @@
 // governing members, and each joint and bearing against its own inputs.
 import { beforeAll, describe, expect, test } from "vitest";
 import { createEngine } from "awatif/plugin/skills/awatif-model/scripts/engine";
-import model from "../examples/fink-truss/model";
+import model from "./fixtures/fink-truss/model";
 import oracle from "./fixtures/oracle/eurocodepy-members.json";
 import { designTruss, endForce, fasteners, type Analysis, type TrussDesign } from "../src";
 

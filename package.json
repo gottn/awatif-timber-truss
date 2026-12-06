@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "test": "vitest run",
-    "typecheck": "! tsc --noEmit | grep -E '^(src|test|examples|tsconfig)|^error'"
+    "typecheck": "! tsc --noEmit | grep -E '^(src|test|tsconfig)|^error'"
   },
   "devDependencies": {
     "awatif": "github:madil4/awatif#0ed0aa356039fe0a44c9de76851ed3cdd6763c75",

@@ -60,7 +60,7 @@ The tool imports nothing from core, so the model hands core the member template 
 - Lines: top chord 1 to 4, bottom chord 5 to 7, webs 8 to 11.
 - `splices: [{ line, at }]` adds a joint point `at` m along a line. Each splice appends one point and one line.
 
-For another truss shape, build the same `TrussModel` by hand: `points`, `lines`, `supports`, `releases`, `loads`, one `design` entry per line with `templateId: "timber-truss:member"`, the `truss` spec, and the same `plugins`. Follow what `finkTruss` returns. `examples/fink-truss/` is a complete example.
+For another truss shape, build the same `TrussModel` by hand: `points`, `lines`, `supports`, `releases`, `loads`, one `design` entry per line with `templateId: "timber-truss:member"`, the `truss` spec, and the same `plugins`. Follow what `finkTruss` returns. `test/fixtures/fink-truss/model.ts` is a complete model, joints included.
 
 ## Joints
 
@@ -82,7 +82,7 @@ node <awatif-model skill>/scripts/analyze.mjs models/<name>/model.ts --designs
 
 The utilisations that `--designs` prints, and the app's results drawer, come from the member template. It cannot know the load combination, so it takes k_mod for permanent loads and overstates them.
 
-The design that counts is `designTruss(model, analyze)`. It designs every EN 1990 combination with its own k_mod and returns plain data: `members`, `joints`, `bearings` and `sls`, each with its checks (clause, formula, substituted values, utilisation), and `utilization`, `governing` and `notes` for the whole truss. `analyze(name)` runs core's engine for one load case or combination and returns its results; `examples/fink-truss/README.md` shows one over the plugin's `createEngine`. A report renders this data with `COVERS`, `REFUSES` and `CHOICES`.
+The design that counts is `designTruss(model, analyze)`. It designs every EN 1990 combination with its own k_mod and returns plain data: `members`, `joints`, `bearings` and `sls`, each with its checks (clause, formula, substituted values, utilisation), and `utilization`, `governing` and `notes` for the whole truss. `analyze(name)` runs core's engine for one load case or combination and returns its results; `test/golden-design.test.ts` builds one over the plugin's `createEngine`. A report renders this data with `COVERS`, `REFUSES` and `CHOICES`.
 
 ## Hand over
 

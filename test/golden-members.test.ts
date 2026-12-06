@@ -1,7 +1,7 @@
 // Golden layer 2: member checks of the worked example, with given forces,
 // factors and material values, against independent hand calculations.
 import { describe, expect, test } from "vitest";
-import expected from "../examples/fink-truss/expected.json";
+import expected from "./fixtures/fink-truss/expected.json";
 import { EN338, checks, type Check, type Timber } from "../src";
 
 type Case = (typeof expected.members)[number] & { lef?: number };

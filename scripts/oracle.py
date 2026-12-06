@@ -50,7 +50,7 @@ CASES = [
 ]
 
 # The worked example's governing stations under ULS 1.35 G + 1.5 S, from designTruss
-# (examples/fink-truss): test/golden-design.test.ts checks the design still gives them.
+# (test/fixtures/fink-truss): test/golden-design.test.ts checks the design still gives them.
 EXAMPLE = {
     "top chord 1-2": ("C24", 1, "medium-term", 50, 150, -40.66336946620686, 1.5982015004085817, 0, 0, 0, 2523.509338171841, 600, 600),
     "bottom chord 1-7": ("C24", 1, "medium-term", 50, 150, 39.91490082756923, 0.514564510166899, 0, 0, 0, 3200, 3200, 3200),
