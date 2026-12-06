@@ -1,5 +1,5 @@
 // EN 1995-1-1 member checks, one function per clause, restructured from core
-// 3.2.0's components/design/timber-member (MIT, see NOTICE). Inputs in kN, kNm and mm;
+// 3.2.0's components/design/timber-member (MIT, see LICENSE). Inputs in kN, kNm and mm;
 // N is tension positive; moments are magnitudes. Bending about y is bending in
 // the truss plane (depth h), about z out of it (width b).
 import { type Check, type Value, fmt, v } from "../check";
