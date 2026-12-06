@@ -4,7 +4,6 @@ import { type Basis, recommended } from "../basis";
 import { type Actions, type LoadCase, type Variable, combinations, recommendedActions } from "../combinations";
 import type { Duration, ServiceClass } from "../factors";
 import type { Timber } from "../member/materials";
-import { timberTruss } from "../plugin";
 import type { BearingSpec, Entry, MemberSpec, TrussModel } from "./model";
 
 export type FinkSection = { b: number; h: number; material: string | Timber }; // mm
@@ -112,7 +111,6 @@ export function finkTruss(o: FinkOptions): TrussModel {
         },
       };
     }),
-    plugins: [timberTruss],
     truss: {
       description: `Fink truss, ${L} m span, ${o.pitch}° pitch, at ${o.spacing} m centres`,
       inputs: { pitch: o.pitch, spacing: o.spacing, loads: o.loads },

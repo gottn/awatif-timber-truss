@@ -1,4 +1,4 @@
-import type { LineElementForces } from "@awatif/components";
+import type { LineElementForces } from "../core";
 import type { Check } from "../check";
 import {
   bending,

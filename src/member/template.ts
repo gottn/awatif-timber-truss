@@ -1,5 +1,4 @@
-import { html } from "lit-html";
-import type { DesignTemplate } from "@awatif/components";
+import type { DesignTemplate } from "../core";
 import { type Basis, recommended } from "../basis";
 import type { Check } from "../check";
 import { type Duration, type ServiceClass, kmodSolid } from "../factors";
@@ -46,11 +45,6 @@ export const member: DesignTemplate<MemberParams, MemberDesign> = {
   name: "Timber truss member (EN 1995-1-1)",
   geometryKind: "line",
   defaultParams: { b: 50, h: 150, material: "C24", serviceClass: 1, loadDuration: "permanent" },
-
-  getParamsTemplate: ({ params }) => {
-    const t = timber(params.val.material);
-    return html`<p>${t.name} ${params.val.b} × ${params.val.h} mm, service class ${params.val.serviceClass}</p>`;
-  },
 
   getElementsProps: ({ params }) => elementProps(params),
 

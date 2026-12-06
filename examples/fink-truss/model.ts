@@ -1,9 +1,10 @@
 // Worked example: a 9.6 m Fink roof truss at 18°, trusses at 1.2 m, service class 1,
 // with a nailed plywood bottom chord splice and a bolted steel heel. README.md
 // gives the results.
-import { designAndReport, finkTruss, toolMeta, type CreateEngine, type JointSpec, type TrussModel } from "../../src";
+import { ComponentsType } from "@awatif/components";
+import { finkTruss, member, type JointSpec } from "../../src";
 
-export const model = finkTruss({
+const fink = finkTruss({
   span: 9.6,
   pitch: 18,
   spacing: 1.2,
@@ -51,7 +52,13 @@ const heel: JointSpec = {
   ],
 };
 
-model.truss.joints.push(splice, heel);
+fink.truss.joints.push(splice, heel);
+
+// Core finds the tool's member template through the model's plugins
+export const model = {
+  ...fink,
+  plugins: [{ name: "@awatif/timber-truss", templates: { [ComponentsType.DESIGN]: { "timber-truss:member": member } } }],
+};
 
 export const project = { title: "Worked example: 9.6 m Fink roof truss", number: "EX-01", revision: "A" };
 
@@ -64,13 +71,5 @@ export const assumptions = [
   "The steel gusset's bolt groups give an eccentricity of 153.54 mm at the heel.",
   "Snow is a medium-term action with the Nordic ψ values of EN 1990 Table A1.1.",
 ];
-
-// The report, for the live app's Report button and `analyze.mjs --report`. In a
-// project, pass the clone's repo and commit, so the report names them:
-// toolMeta({ repo: "gottn/awatif-timber-truss", commit: "<git rev-parse HEAD>" }).
-export const report = async (current: TrussModel, host: { createEngine: CreateEngine; core: string }) =>
-  (await designAndReport({ ...model, ...current, truss: model.truss }, host.createEngine, {
-    project, assumptions, tool: toolMeta(), core: host.core, generated: new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC",
-  })).html;
 
 export default model;

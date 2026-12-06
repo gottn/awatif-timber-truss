@@ -3,7 +3,8 @@
 // results. The reference works in kN and m with Y vertical; core has Z vertical.
 import { expect, test } from "vitest";
 import { createEngine } from "awatif/plugin/skills/awatif-model/scripts/engine";
-import { EN338, finkTruss, stationsOf, timberTruss, type Analysis } from "../src";
+import { EN338, finkTruss, stationsOf, type Analysis } from "../src";
+import { plugins } from "./plugins";
 
 // The reference's 24e6 kN/m² for every element; only torsion uses G, and out of
 // the plane it just has to be stiff
@@ -47,7 +48,7 @@ const model = {
     { name: "Bottom chord 50x100", templateId: "timber-truss:member", geometry: [5, 6, 7], params: { b: 50, h: 100, material } },
     { name: "Webs 50x75", templateId: "timber-truss:member", geometry: [8, 9, 10, 11], params: { b: 50, h: 75, material } },
   ],
-  plugins: [timberTruss],
+  plugins,
 };
 
 // Reference results, element by element, in its signs: tension and sagging positive.
@@ -114,7 +115,7 @@ test("finkTruss builds the reference model: the same forces", async () => {
     loads: { roof: 0.6, ceiling: 0.3, snow: { load: 1.08, action: "snow", duration: "medium-term" } },
   });
   fe.loadCombinations.push({ name: "reference", factors: { G: 1, S: 1 } }); // the reference takes G + S unfactored
-  const engine = await createEngine(fe);
+  const engine = await createEngine({ ...fe, plugins });
   const next = engine.next();
   engine.setActiveLoad("reference");
   const results = await next;

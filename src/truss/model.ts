@@ -1,13 +1,14 @@
 // A truss as core's model plus what this tool designs it with. Core reads the
 // model fields and ignores `truss`.
-import type { LineElementForces, Plugin } from "@awatif/components";
+import type { LineElementForces } from "../core";
 import type { Basis } from "../basis";
 import type { Actions, Combination, LoadCase } from "../combinations";
 import type { ServiceClass } from "../factors";
 import type { Bolt, Nail, Plywood } from "../joints/joint";
 import type { Vec } from "../joints/plate";
 
-// shortcut: a local copy of the part of core's model (templates/data-model.ts) a truss uses; import it once core exports it.
+// The part of core's model (templates/data-model.ts) a truss uses. The model file
+// adds `plugins`, which hands core this tool's member template.
 export type Entry = { name: string; templateId: string; geometry: number[]; params?: Record<string, unknown>; loadCase?: string };
 export type Model = {
   points: [number, number, number][]; // m; z is up, the truss lies in the xz plane
@@ -19,7 +20,6 @@ export type Model = {
   loads: Entry[];
   mesh: Entry[];
   design: Entry[];
-  plugins: Plugin[];
 };
 
 // A fastener group: the member it sits in (one line where the member ends at the

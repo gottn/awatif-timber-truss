@@ -1,4 +1,3 @@
-export { timberTruss } from "./plugin";
 export { member, memberOf, governing, elementProps, type MemberParams, type MemberDesign } from "./member/template";
 export { checkMember, stationsOf, type Member, type Station } from "./member/design";
 export * as checks from "./member/checks";
@@ -16,8 +15,6 @@ export type { TrussModel, Truss, JointSpec, GroupSpec, BearingSpec, Analysis, An
 export { combinations, recommendedActions, PSI, type Actions, type Combination, type LoadCase, type Variable } from "./combinations";
 export { kdefSolid, kdefPlywood } from "./factors";
 export { slip, clearance, slipModulus, kdefJoint } from "./truss/sls";
-export { COVERS, REFUSES } from "./scope";
+export { CHOICES, COVERS, REFUSES } from "./scope";
 export type { AnalysisSummary } from "./truss/design";
-export { renderReport, checkBlock, type ReportMeta } from "./report/report";
-export { inputHash, canonical } from "./report/hash";
-export { designAndReport, toolMeta, type CreateEngine, type Engine } from "./report/run";
+export type { DesignTemplate, ElementForces, LineElementForces } from "./core";

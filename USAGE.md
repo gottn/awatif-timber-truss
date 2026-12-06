@@ -1,6 +1,6 @@
 # @awatif/timber-truss: notes for agents
 
-EN 1995-1-1 design of a timber roof truss in Awatif: every member, the gusset joints you specify, the bearings, and the deflection. It ends in a calculation report for an engineer to check and sign. What it checks and leaves out is in `src/scope.ts`, `COVERS` and `REFUSES`; say both to the engineer before you start.
+EN 1995-1-1 design of a timber roof truss in Awatif: every member, the gusset joints you specify, the bearings, and the deflection. The tool is pure TypeScript functions with no dependencies. It returns every check as plain data (clause, formula, values, utilisation), and the harness renders the report. What it checks and leaves out is in `src/scope.ts`, `COVERS` and `REFUSES`; say both to the engineer before you start.
 
 ## Add it
 
@@ -11,7 +11,7 @@ git clone https://github.com/gottn/awatif-timber-truss tools/timber-truss
 git -C tools/timber-truss rev-parse HEAD   # the commit, for the report
 ```
 
-The tool runs from its TypeScript source through the plugin, which supplies `@awatif/components`. Don't run `npm install` inside it: the tool would load its own copy of core, and the app's core would not see its templates.
+Don't run `npm install` inside it: the tool needs nothing at run time, and its devDependencies are only for its own tests.
 
 ## Ask, never guess
 
@@ -30,9 +30,10 @@ A sketch rarely gives all of these. List what it shows, then ask for the rest.
 Write `models/<name>/model.ts`. For a Fink (W) truss:
 
 ```ts
-import { designAndReport, finkTruss, toolMeta, type CreateEngine, type TrussModel } from "../../tools/timber-truss/src";
+import { ComponentsType } from "@awatif/components";
+import { finkTruss, member } from "../../tools/timber-truss/src";
 
-export const model = finkTruss({
+const truss = finkTruss({
   span: 9.6, pitch: 18, spacing: 1.2, serviceClass: 1,         // m, degrees, m
   topChord: { b: 50, h: 150, material: "C24" },                // mm; h lies in the truss plane
   bottomChord: { b: 50, h: 150, material: "C24" },
@@ -44,24 +45,26 @@ export const model = finkTruss({
 export const project = { title: "…", number: "…", revision: "A" };
 export const assumptions = ["…every value you were not given"];
 
-export const report = async (current: TrussModel, host: { createEngine: CreateEngine; core: string }) =>
-  (await designAndReport({ ...model, ...current, truss: model.truss }, host.createEngine, {
-    project, assumptions, tool: toolMeta({ repo: "gottn/awatif-timber-truss", commit: "<the commit>" }), core: host.core, generated: new Date().toISOString(),
-  })).html;
-
+// Core finds the tool's member template through the model's plugins
+export const model = {
+  ...truss,
+  plugins: [{ name: "@awatif/timber-truss", templates: { [ComponentsType.DESIGN]: { "timber-truss:member": member } } }],
+};
 export default model;
 ```
+
+The tool imports nothing from core, so the model hands core the member template under core's own `ComponentsType.DESIGN`.
 
 `finkTruss` numbers the points 1 to 7 and the lines 1 to 11:
 - Points: heels 1 and 5, top chord points 2, 3 (the apex) and 4, bottom chord points 7 and 6 at the thirds.
 - Lines: top chord 1 to 4, bottom chord 5 to 7, webs 8 to 11.
 - `splices: [{ line, at }]` adds a joint point `at` m along a line. Each splice appends one point and one line.
 
-For another truss shape, build the same `TrussModel` by hand: `points`, `lines`, `supports`, `releases`, `loads`, one `design` entry per line with `templateId: "timber-truss:member"`, and the `truss` spec. Follow what `finkTruss` returns. `examples/fink-truss/` is a complete example.
+For another truss shape, build the same `TrussModel` by hand: `points`, `lines`, `supports`, `releases`, `loads`, one `design` entry per line with `templateId: "timber-truss:member"`, the `truss` spec, and the same `plugins`. Follow what `finkTruss` returns. `examples/fink-truss/` is a complete example.
 
 ## Joints
 
-The tool checks only the joints you specify. Every other joint is taken as rigid and left unchecked; the report says so, and lists them for approval. Push one `JointSpec` per joint onto `model.truss.joints`:
+The tool checks only the joints you specify. Every other joint is taken as rigid and left unchecked, as `CHOICES` says. Push one `JointSpec` per joint onto `model.truss.joints`:
 
 - `kind`: `"nailed-plywood"`, with `plywood` and `nail`; or `"bolted-steel"`, with `plate` and `bolt`. Plywood needs both its characteristic and its mean density.
 - `groups`: one per member at the joint.
@@ -71,21 +74,21 @@ The tool checks only the joints you specify. Every other joint is taken as rigid
 
 Never invent fastener layouts. Ask for them, or design the members first and say that the joints are still to be designed.
 
-## Run and report
+## Run and design
 
 ```bash
-node <awatif-model skill>/scripts/analyze.mjs models/<name>/model.ts --designs --report models/<name>/report.html
+node <awatif-model skill>/scripts/analyze.mjs models/<name>/model.ts --designs
 ```
 
-The live app (`serve.mjs`) shows a Report button for this model, which opens the same report.
+The utilisations that `--designs` prints, and the app's results drawer, come from the member template. It cannot know the load combination, so it takes k_mod for permanent loads and overstates them.
 
-The utilisations that `--designs` prints, and the app's results drawer, come from the member template. It cannot know the load combination, so it takes k_mod for permanent loads and overstates them. Hand over the report's numbers: it designs every combination with its own k_mod.
+The design that counts is `designTruss(model, analyze)`. It designs every EN 1990 combination with its own k_mod and returns plain data: `members`, `joints`, `bearings` and `sls`, each with its checks (clause, formula, substituted values, utilisation), and `utilization`, `governing` and `notes` for the whole truss. `analyze(name)` runs core's engine for one load case or combination and returns its results; `examples/fink-truss/README.md` shows one over the plugin's `createEngine`. A report renders this data with `COVERS`, `REFUSES` and `CHOICES`.
 
 ## Hand over
 
-1. The verdict and the governing item, from sheet 2 of the report.
-2. Every failing item, with its check and its utilisation.
-3. The items for approval on sheet 11, and the assumptions you made.
-4. The report's path.
+1. The verdict and the governing item: `design.governing` at `design.utilization`.
+2. Every failing check, with its clause and its utilisation.
+3. For approval: the engineering choices in `CHOICES`, the notes in `design.notes`, and the assumptions you made.
+4. The report, if the harness wrote one.
 
-Report the truss as the engineer gave it, failures included. Suggest changes, but make them only when the engineer asks. Say that the report is not valid until a qualified engineer checks and signs it. Never call a design compliant.
+Report the truss as the engineer gave it, failures included. Suggest changes, but make them only when the engineer asks. Say that the results are not valid until a qualified engineer checks and signs them. Never call a design compliant.
